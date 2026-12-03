@@ -2,6 +2,7 @@ import Link from "next/link";
 import { HeroTerminal, StatsStrip } from "@/components/home/Live";
 import { BRAND, CHAIN } from "@/config/brand";
 import { houseLive } from "@/config/contracts";
+import { previewCta } from "@/lib/oddva/copy";
 import { JsonLd } from "@/components/JsonLd";
 import { appLd } from "@/lib/seo";
 
@@ -131,7 +132,7 @@ export default function Home() {
           </div>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link href="/preview" className="go">
-              Run it with live pools <span className="arr">→</span>
+              {previewCta(houseLive())} <span className="arr">→</span>
             </Link>
           </div>
         </div>

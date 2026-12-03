@@ -3,6 +3,8 @@ import Link from "next/link";
 import { PageHead } from "@/components/site/PageHead";
 import { PreviewDesk } from "@/components/app/PreviewDesk";
 import { pageMeta } from "@/lib/seo";
+import { houseLive } from "@/config/contracts";
+import { previewPoolsSource } from "@/lib/oddva/copy";
 
 export const metadata: Metadata = pageMeta({
   path: "/preview",
@@ -20,7 +22,7 @@ export default function PreviewPage() {
         lead={
           <>
             <p>
-              Enter the pools of a market (or pick a live one), the creator&apos;s fee and your stake. The three outcomes, the effect of late stakes and the break-even point are worked out
+              {previewPoolsSource(houseLive())}, the creator&apos;s fee and your stake. The three outcomes, the effect of late stakes and the break-even point are worked out
               with the same integer arithmetic the contract uses. One market at a time is free and needs no wallet.
             </p>
             <p>

@@ -93,7 +93,7 @@ export const appLd = {
   url: BRAND.url,
   applicationCategory: "FinanceApplication",
   operatingSystem: "Any (web browser)",
-  description: `YES/NO pools on ${CHAIN.name}: native HYPE stakes, a creator fee fixed at creation (at most 5 %), resolution from three on-chain readings of the HYPE/USDC Uniswap v4 pool, full refunds when a market voids, and a payout preview computed from the live pool.`,
+  description: `YES/NO pools on ${CHAIN.name}: native HYPE stakes, a creator fee fixed at creation (at most 5 %), resolution from three on-chain readings of the HYPE/USDC Uniswap v4 pool, full refunds when a market voids, and a payout preview that uses the contract's own integer arithmetic.`,
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   publisher: { "@id": `${BRAND.url}/#org` },
 };
