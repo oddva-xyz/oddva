@@ -10,12 +10,13 @@ A YES/NO pool for Elysium. See how fees and late stakes change your payout befor
 
 ## Read this before anything else
 
-This repository is the working code behind https://oddva.xyz.
+This repository (https://github.com/oddva-xyz/oddva) is the working code behind https://oddva.xyz. The project's
+X account is [@oddva_xyz](https://x.com/oddva_xyz).
 
 - **What runs today.** The payout preview (right / wrong / void, late stakes on either side, the break-even point, and a
   check of the numbers against the contract's own code by `eth_call`), the live price source page, market creation,
-  staking, price readings, settling and claiming. The last four need the contract, which is written and tested but
-  **not deployed yet**; until it is, those buttons say "Not deployed yet" and are disabled.
+  staking, price readings, settling and claiming, against `OddvaPoolHouse` deployed on Elysium at
+  `0xc8e69170f7df190d18f986be70302d596c709ce3` (3 Dec 2026, source verified on the explorer and on Sourcify).
 - **Live data.** The HYPE/USDC price, liquidity and quotes come from the public Uniswap v4 pool on Elysium through its
   PoolManager and quoter, read over the public Elysium RPC. Markets are read from the contract and its events.
 - **The contract.** `OddvaPoolHouse` holds the HYPE staked in its markets until each person claims. Outcomes come from
@@ -30,7 +31,7 @@ This repository is the working code behind https://oddva.xyz.
 
 | Path | What it is |
 |---|---|
-| `src/app/` | Pages (`/`, `/markets`, `/markets/[id]`, `/preview`, `/create`, `/price`, `/mine`, `/rules`, `/api-docs`, `/token`, local-only `/deploy`) and API routes (`/api/markets`, `/api/price`, `/api/quote`, `/api/proof`, `/api/health`, `/api/chain`, `/api/rpc`). |
+| `src/app/` | Pages (`/`, `/markets`, `/markets/[id]`, `/preview`, `/create`, `/price`, `/mine`, `/rules`, `/api-docs`, `/token`) and API routes (`/api/markets`, `/api/price`, `/api/quote`, `/api/proof`, `/api/health`, `/api/chain`, `/api/rpc`). |
 | `src/components/` | Interface components: the payout preview, market view, create form, wallet dialog, header and footer. |
 | `src/config/` | `brand.ts` (name, ticker, token address, links), `contracts.ts` (deployed address), `market.ts` (pool, PoolManager, quoter, USDC). |
 | `src/lib/` | Chain reads, the payout math mirrored from the contract (`src/lib/oddva/`), the read-only RPC relay, rate limits and transaction fees, with their tests. |
@@ -68,9 +69,9 @@ FORK_RPC=https://rpc.elysium.kinetiq.xyz forge test --match-contract Fork --evm-
 3 Dec 2026 (UTC), Node.js 25.8.2, forge 1.5.1-stable, solc 0.8.28:
 
 - `npm run typecheck`: exit 0. `npx eslint src examples scripts`: 0 problems.
-- `npm test`: 43 pass, 0 fail (payout math parity with the Solidity constants and the 990/10 example, relay, rate limits,
-  transaction fees, brand files, `verify-deployment` library).
-- `npm run build`: 27 routes, 21 static pages.
+- `npm test`: 46 pass, 0 fail (payout math parity with the Solidity constants and the 990/10 example, relay, rate limits,
+  transaction fees, brand files, `verify-deployment` library, the deployed house configuration).
+- `npm run build`: 26 routes, 20 static pages.
 - `forge test`: 32 passed — 26 unit and fuzz tests (`OddvaPoolHouse.t.sol`: fees, payouts, caps, readings, plain-wallet
   rule incl. an EIP-7702 delegated account, median, both void paths, reentrancy, refusing receivers, preview parity),
   3 invariants (`OddvaPoolHouse.invariant.t.sol`: balance = what is held = staked − paid, every claim covered, paid ≤ pool)
@@ -81,7 +82,10 @@ FORK_RPC=https://rpc.elysium.kinetiq.xyz forge test --match-contract Fork --evm-
   network add, header at 360/390/1440 px, preview vs the deployed contract, create, stake both sides, three readings,
   keeper settle, a void refund, payout of exactly 1.47 HYPE, the creator fee, `/api/proof` at 0 held / 0 owed. Deploy gas
   on the fork: 1,805,984. `verify-deployment` printed MATCH for the true deployment and MISMATCH for a wrong address.
-- Not run: anything on Elysium mainnet. The contract is not deployed there yet.
+- On Elysium (chain 99901): `OddvaPoolHouse` deployed at `0xc8e69170f7df190d18f986be70302d596c709ce3` in block 16218976 (tx `0xd7812585…`),
+  receipt status 1. `npm run verify-deployment` printed MATCH (runtime byte for byte, creation input, `poolManager`/`poolId`,
+  `marketCount()` = 0). Source verified on the Elysium explorer (Pass - Verified) and on Sourcify (creation and runtime match).
+- Not run: any market transaction on Elysium mainnet yet; `marketCount()` was 0 at this snapshot.
 
 ## Look at the site
 
@@ -100,7 +104,7 @@ hides WalletConnect (the dialog says "Not configured on this site yet"). Optiona
 
 | Contract | Address | Explorer |
 |---|---|---|
-| OddvaPoolHouse | not deployed yet | — |
+| OddvaPoolHouse | `0xc8e69170f7df190d18f986be70302d596c709ce3` | [elysium.kinetiq.xyz](https://elysium.kinetiq.xyz/address/0xc8e69170f7df190d18f986be70302d596c709ce3) |
 
 `OddvaPoolHouse` keeps every market: creator, strike, lock and reading times, the fee (0 to 5 %, fixed at creation, paid to
 the creator only when the market resolves), an optional cap, both pools, every stake, the three readings and the result.
@@ -108,6 +112,9 @@ Stakes are final. A market is void, with every stake refunded and no fee, when o
 passes without a reading. Winners receive `stake × (pool − fee) / winning side`, rounded down. Payments are pulled with
 `claim()`. It has no owner, no admin, no platform fee, no pause and no upgrade; it holds the staked HYPE until it is claimed.
 Constructor: `(poolManager_, poolId_)` = the Uniswap v4 PoolManager and the HYPE/USDC pool id in `src/config/market.ts`.
+Deployed 3 Dec 2026 in Elysium block 16218976, transaction
+`0xd78125850371e3c7f61922d652b1ced37c0723c663050d990121d898cf339731`; the source is verified on the Elysium explorer and
+on [Sourcify](https://repo.sourcify.dev/99901/0xc8e69170f7df190d18f986be70302d596c709ce3).
 
 ## Verify a deployment
 
@@ -160,8 +167,8 @@ preview stays free.
 
 3. Contract: `cd contracts && bash setup.sh && forge build`, deploy `src/OddvaPoolHouse.sol:OddvaPoolHouse` with
    `(0xE2e105d3F7209A9DA11f83cCf3E7398a753823F1, 0xb3032695ffb0a66e6342876dd2386835471466cb2bb70f341947d98a69e265cc)`
-   (or use `/deploy` on localhost), put the address, block and transaction into `src/config/contracts.ts`, then run
-   `npm run verify-deployment`.
+   (for example with `forge create`), put the address, the receipt's block and the transaction into
+   `src/config/contracts.ts`, then run `npm run verify-deployment`.
 4. After the deploy: `/` returns 200 and `/api/health` and `/api/proof` return JSON (`chainIdFromRpc` 99901).
 
 ## Contributing

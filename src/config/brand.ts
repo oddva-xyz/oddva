@@ -19,8 +19,8 @@ const SLUG = "oddva";
 /** Shown upper case everywhere. The only place the ticker is written. */
 const TICKER = "ODDVA";
 const DOMAIN = "oddva.xyz";
-/** X account of the project. Empty until the owner names one (links and meta stay hidden). */
-const X_HANDLE = "";
+/** X account of the project, named by the owner on 3 Dec 2026 (https://x.com/oddva_xyz). "" would hide links and meta. */
+const X_HANDLE = "oddva_xyz";
 
 export const BRAND = {
   name: NAME,
@@ -40,7 +40,7 @@ export const BRAND = {
   hasX: X_HANDLE.length > 0,
   xHandle: X_HANDLE ? `@${X_HANDLE}` : "",
   /** Public source repository. */
-  github: "https://github.com/",
+  github: "https://github.com/oddva-xyz/oddva",
   /** Security reports when the repository's private reporting is off. */
   securityEmail: `security@${DOMAIN}`,
   ca: CA,

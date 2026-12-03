@@ -5,16 +5,16 @@ import { isAddress } from "@/config/brand";
  *   house  OddvaPoolHouse (+ internal library OddvaPayoutMath, inlined). Constructor (poolManager, poolId) = the Uniswap v4
  *          PoolManager and the HYPE/USDC pool id in src/config/market.ts. Holds the HYPE staked in its markets until each
  *          staker claims; no owner, no admin, no pause, no upgrade, no platform fee.
- * Not deployed yet: "TBA" makes every write say "not deployed yet" and disables it. After the owner deploys from /deploy
- * (localhost only), paste the address, block and tx here; `npm run verify-deployment` compares the on-chain code and the
- * constructor arguments with the shipped artifact.
+ * Deployed 3 Dec 2026. `block` is the L2 block of the creation receipt (Elysium is an Arbitrum Orbit chain; block.number
+ * inside contracts is the parent chain's block, so log scans use this receipt block). `npm run verify-deployment` compares
+ * the on-chain code and the constructor arguments with the shipped artifact.
  */
 const DEPLOYED = {
-  house: "TBA",
+  house: "0xc8e69170f7df190d18f986be70302d596c709ce3",
   /** Block of the deployment transaction (log scans start here). */
-  block: 0,
+  block: 16218976,
   /** Creation transaction. */
-  tx: "",
+  tx: "0xd78125850371e3c7f61922d652b1ced37c0723c663050d990121d898cf339731",
 };
 
 /**

@@ -1,5 +1,6 @@
 import { PageHead } from "@/components/site/PageHead";
 import { BRAND } from "@/config/brand";
+import { CONTRACTS, houseLive } from "@/config/contracts";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -11,7 +12,7 @@ export const metadata = pageMeta({
 const ROUTES = [
   { m: "GET", p: "/api/markets", d: "Every market on OddvaPoolHouse: creator, fee, state, outcome, void reason, times, strike, cap, pools, fee, readings, stakers and history from the contract's events, plus heldVsOwed and the scanned block range. ?id=<n> for one market." },
   { m: "GET", p: "/api/price", d: "Chain id, head block and time, gas price, the HYPE/USDC v4 pool (price in USDC with 6 decimals, tick, fee, liquidity, sqrtPriceX96) and quoter results for 1, 10, 100 and 1,000 HYPE both ways. Cached 10 s." },
-  { m: "GET", p: "/api/quote?yes=&no=&fee=&side=&amount=&addYes=&addNo=", d: "Payout preview in wei from the site's math and from OddvaPoolHouse.quote() by eth_call (against the deployed house, or its compiled bytecode before deployment), with agree: true/false." },
+  { m: "GET", p: "/api/quote?yes=&no=&fee=&side=&amount=&addYes=&addNo=", d: `Payout preview in wei from the site's math and from OddvaPoolHouse.quote() by eth_call (${houseLive() ? `against the deployed house at ${CONTRACTS.house}` : "against its compiled bytecode, the house is not deployed yet"}), with agree: true/false.` },
   { m: "GET", p: "/api/proof", d: "Chain id answered by the RPC, latest block, the house's address and whether its bytecode matches this build, event counts, heldVsOwed, the price source, the token status and the build commit." },
   { m: "GET", p: "/api/health", d: "ok + chain id + commit." },
   { m: "GET", p: "/api/chain", d: "Block, gas and pool price for the header (a short form of /api/price)." },

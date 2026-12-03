@@ -20,6 +20,8 @@ export const metadata: Metadata = {
   title: { default: HOME_TITLE, template: `%s | ${BRAND.name}` },
   description: HOME_DESCRIPTION,
   applicationName: BRAND.name,
+  // The home page has no pageMeta(), so the X account for its card is set here (child pages set it again in pageMeta).
+  ...(BRAND.hasX ? { twitter: { card: "summary_large_image", site: BRAND.xHandle, creator: BRAND.xHandle } } : {}),
 };
 
 export const viewport: Viewport = { themeColor: "#030303", colorScheme: "dark" };
