@@ -1,9 +1,9 @@
 /*
  * Oddva's mark: the owner's logo, written by referensi/tools/apply-owner-assets.mjs. Bump MARK_V (sha256 prefix of public/brand/mark.webp) when the file changes.
  */
-export const MARK_V = "5f2b9cce";
+export const MARK_V = "07fdce19";
 /** sha256 prefix of public/brand/mark-tile.webp (token page logo). */
-export const TILE_V = "09dac040";
+export const TILE_V = "2bde81b6";
 
 export function Mark({ size = 24 }: { size?: number }) {
   return <img src={`/brand/mark.webp?v=${MARK_V}`} alt="" aria-hidden="true" width={size} height={size} className="shrink-0" data-testid="brand-mark" />;
