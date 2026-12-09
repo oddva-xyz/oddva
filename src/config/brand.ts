@@ -1,9 +1,9 @@
 // Single place to change project identity. Everything on the site reads from here.
 // To publish the real contract address of $ODDVA, replace the value of CA below. The header pill, the footer, the token
-// page and every explorer link derive from it. Anything that is not a 0x + 40 hex address is treated as "not launched yet".
+// page and every explorer link derive from it. Anything that is not a 0x + 40 hex address is treated as "not published yet".
 
-/** Contract address of $ODDVA on Elysium. "TBA" until the token exists. */
-const CA: string = "TBA";
+/** Contract address of $ODDVA on Elysium (published by the owner on 9 Dec 2026). */
+const CA: string = "0x96dcBaF7fa3f52910eBe1bB57B87D9e8A91Eb6C6";
 
 /**
  * True once the domain points at this deployment. While false, the production *.vercel.app host is served as is (kept
@@ -109,11 +109,11 @@ export function chartUrl(address: string): string | null {
 }
 
 /**
- * Where $ODDVA launches: TBA (no launchpad named by the owner). Until the CA is real the buy button says "At launch" and
- * links nowhere. Oddva itself never needs the token: creating, staking, reading, settling and claiming work without it.
+ * The owner has not named a launchpad, so none is shown. Until the CA is real the chart button links nowhere.
+ * Oddva itself never needs the token: creating, staking, reading, settling and claiming work without it.
  */
 export const LAUNCHPAD = {
-  name: "TBA",
+  name: "",
   tokenUrl: (address: string) => chartUrl(address) ?? "",
 } as const;
 

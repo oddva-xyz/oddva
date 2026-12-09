@@ -17,7 +17,7 @@ export default function TokenPage() {
   const buy = buyUrl();
   return (
     <>
-      <PageHead index="08 / Token" title={`${BRAND.symbol},`} accent="the project token." lead={`Token name ${BRAND.tokenName}, ticker ${BRAND.symbol}, on ${CHAIN.name} (gas ${CHAIN.nativeSymbol}). Launchpad: ${TOKEN.isLive ? LAUNCHPAD.name : "TBA"}.`} />
+      <PageHead index="08 / Token" title={`${BRAND.symbol},`} accent="the project token." lead={`Token name ${BRAND.tokenName}, ticker ${BRAND.symbol}, on ${CHAIN.name} (gas ${CHAIN.nativeSymbol}). ${TOKEN.isLive ? (LAUNCHPAD.name ? `Launchpad: ${LAUNCHPAD.name}.` : "Address published; details below.") : "Address not published yet."}`} />
       <div className="lane pb-24 grid gap-6 max-w-[1000px]">
         <section className="panel grid gap-4">
           <div className="flex items-center gap-4">
@@ -39,9 +39,14 @@ export default function TokenPage() {
               </a>
             ) : (
               <span className="btn" aria-disabled="true">
-                At launch
+                Chart once the address is published
               </span>
             )}
+            {TOKEN.explorerUrl ? (
+              <a className="btn" href={TOKEN.explorerUrl} target="_blank" rel="noreferrer">
+                Token on the {CHAIN.name} explorer
+              </a>
+            ) : null}
             {chart ? null : <span className="index self-center">Chart and trading links appear here once the address is published.</span>}
           </div>
         </section>
@@ -57,7 +62,7 @@ export default function TokenPage() {
             <span className="tag concept">Concept</span>
           </div>
           <p className="body mt-3 mb-0">
-            Paying in {BRAND.symbol} to run many fee and pool-composition scenarios at once, for market creators who compare fee levels, caps and crowded sides before they open a market. It is not built, and it needs the token to exist first. Holding {BRAND.symbol} gives no share of fees, no claim on any market and no say in outcomes.
+            Paying in {BRAND.symbol} to run many fee and pool-composition scenarios at once, for market creators who compare fee levels, caps and crowded sides before they open a market. It is not built yet. Holding {BRAND.symbol} gives no share of fees, no claim on any market and no say in outcomes.
           </p>
         </section>
       </div>

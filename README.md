@@ -151,7 +151,7 @@ The site offers to add it when you connect.
 
 ## Token
 
-$ODDVA is the Oddva token on Elysium. Contract address: announced on https://oddva.xyz at launch. It has no promised value.
+$ODDVA is the Oddva token on Elysium. Contract address: `0x96dcBaF7fa3f52910eBe1bB57B87D9e8A91Eb6C6` (also on https://oddva.xyz/token). It has no promised value.
 Planned: paying in $ODDVA to run many fee and pool-composition scenarios at once (a Concept, not built); the one-market
 preview stays free.
 

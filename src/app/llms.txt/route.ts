@@ -1,4 +1,4 @@
-import { BRAND, CHAIN, hasGithub } from "@/config/brand";
+import { BRAND, CHAIN, TOKEN, hasGithub } from "@/config/brand";
 import { CONTRACTS, houseLive } from "@/config/contracts";
 import { POOL_ID, POOL_MANAGER, USDC, V4_QUOTER } from "@/config/market";
 
@@ -12,6 +12,7 @@ export function GET() {
     "",
     `Network: ${CHAIN.name} (chain ${CHAIN.id}), gas ${CHAIN.nativeSymbol}, explorer ${CHAIN.explorer}`,
     `OddvaPoolHouse: ${houseLive() ? `${CONTRACTS.house} (events: ${CHAIN.explorer}/address/${CONTRACTS.house}?tab=logs)` : "not deployed yet"}`,
+    `${BRAND.symbol} token: ${TOKEN.isLive ? `${BRAND.ca} (${TOKEN.explorerUrl}), the only address of the token` : "address not published yet"}`,
     `Price source: pool ${POOL_ID} (native HYPE / USDC ${USDC.address}, fee 0.30 %) on PoolManager ${POOL_MANAGER}; quoter ${V4_QUOTER}`,
     `Markets: ${BRAND.url}/markets (JSON: ${BRAND.url}/api/markets, one market: /api/markets?id=<n>)`,
     `Payout preview (free, no wallet): ${BRAND.url}/preview (JSON: ${BRAND.url}/api/quote?yes=<wei>&no=<wei>&fee=<bps>&side=1|2&amount=<wei>&addYes=<wei>&addNo=<wei>)`,

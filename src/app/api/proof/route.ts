@@ -64,7 +64,7 @@ export async function GET(request: Request) {
       heldVsOwed: held,
       logScan: scanned,
       priceSource: { pair: "HYPE (native) / USDC", usdc: USDC, poolManager: POOL_MANAGER, quoter: V4_QUOTER, poolId: POOL_ID, poolKey: POOL_KEY, priceE6: m?.pool?.priceE6 ?? null, readAtBlock: m?.block ?? null },
-      token: { symbol: BRAND.symbol, address: TOKEN.isLive ? BRAND.ca : null, status: TOKEN.isLive ? "live" : "TBA" },
+      token: { symbol: BRAND.symbol, address: TOKEN.isLive ? BRAND.ca : null, status: TOKEN.isLive ? "live" : "not published" },
       commit: process.env.VERCEL_GIT_COMMIT_SHA ?? process.env.NEXT_PUBLIC_COMMIT ?? null,
       source: { repository: hasGithub ? BRAND.github : null },
       readAt: Date.now(),
