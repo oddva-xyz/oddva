@@ -19,7 +19,7 @@ export default function PricePage() {
         lead={
           <>
             <p>
-              Elysium has no oracle feed and no HyperCore price precompile (checked 3 Dec 2026: no code at those addresses). The only HYPE price written on Elysium itself is the public
+              Elysium has no oracle feed and no HyperCore price precompile: an eth_call to 0x…0807 or 0x…0808 returns empty on Elysium, while the same call returns a price on HyperEVM, and the four known Pyth contract addresses have no code there (checked 9 Dec 2026). The only HYPE price written on Elysium itself is the public
               Uniswap v4 HYPE/USDC pool, so OddvaPoolHouse reads its slot0 directly from the PoolManager&apos;s storage.
             </p>
             <p>

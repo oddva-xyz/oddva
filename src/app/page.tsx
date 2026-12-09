@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { HeroTerminal, StatsStrip } from "@/components/home/Live";
+import { HeroTerminal, LatestMarket, PreviewCtaLink, StatsStrip } from "@/components/home/Live";
 import { BRAND, CHAIN } from "@/config/brand";
 import { houseLive } from "@/config/contracts";
-import { previewCta } from "@/lib/oddva/copy";
 import { JsonLd } from "@/components/JsonLd";
 import { appLd } from "@/lib/seo";
 
@@ -56,7 +55,7 @@ export default function Home() {
                 Preview a payout <span className="arr">→</span>
               </Link>
               <Link href="/markets" className="btn" data-testid="hero-markets">
-                Open markets
+                See markets
               </Link>
             </div>
           </div>
@@ -69,6 +68,13 @@ export default function Home() {
       <section className="band" aria-label="Live numbers">
         <div className="lane">
           <StatsStrip />
+        </div>
+      </section>
+
+      <section className="sec tight lane" aria-label="Latest market" data-testid="latest">
+        <p className="index m-0">Latest market</p>
+        <div className="mt-4">
+          <LatestMarket />
         </div>
       </section>
 
@@ -131,9 +137,7 @@ export default function Home() {
             </ol>
           </div>
           <div className="mt-8 flex flex-wrap gap-4">
-            <Link href="/preview" className="go">
-              {previewCta(houseLive())} <span className="arr">→</span>
-            </Link>
+            <PreviewCtaLink />
           </div>
         </div>
       </section>

@@ -11,7 +11,7 @@ export default function NotFound() {
       </h1>
       <p className="lede">No page answers this address. Nothing was staked on it.</p>
       <Link href="/markets" className="btn primary mt-8">
-        Open markets <span className="arr">→</span>
+        See markets <span className="arr">→</span>
       </Link>
     </section>
   );

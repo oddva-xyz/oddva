@@ -22,6 +22,8 @@ X account is [@oddva_xyz](https://x.com/oddva_xyz).
 - **The contract.** `OddvaPoolHouse` holds the HYPE staked in its markets until each person claims. Outcomes come from
   three readings of that pool's price, taken by any plain wallet in three 10-minute slots; the median decides. No one
   resolves markets by hand. It has no owner, no admin key, no platform fee, no pause and no upgrade.
+- **Markets on Elysium so far: 0** as of 9 Dec 2026 (see https://oddva.xyz/api/markets): the contract is deployed, but no market has
+  been created on it yet, so there are no stakes or readings to look at.
 - **Planned, not built.** Paying in $ODDVA to run many fee and pool-composition scenarios at once (a Concept). A CSV
   export of market history.
 - **Not claimed.** Nothing here says a stake is protected from loss, that a pool price cannot be pushed, or that $ODDVA
@@ -69,8 +71,9 @@ FORK_RPC=https://rpc.elysium.kinetiq.xyz forge test --match-contract Fork --evm-
 3 Dec 2026 (UTC), Node.js 25.8.2, forge 1.5.1-stable, solc 0.8.28:
 
 - `npm run typecheck`: exit 0. `npx eslint src examples scripts`: 0 problems.
-- `npm test`: 46 pass, 0 fail (payout math parity with the Solidity constants and the 990/10 example, relay, rate limits,
-  transaction fees, brand files, `verify-deployment` library, the deployed house configuration).
+- `npm test`: 48 pass, 0 fail (payout math parity with the Solidity constants and the 990/10 example, the home copy that
+  follows the markets taking stakes, relay, rate limits, transaction fees, brand files, `verify-deployment` library, the
+  deployed house configuration). Re-run 9 Dec 2026: 48 pass, 0 fail; `forge test` 32 passed.
 - `npm run build`: 26 routes, 20 static pages.
 - `forge test`: 32 passed — 26 unit and fuzz tests (`OddvaPoolHouse.t.sol`: fees, payouts, caps, readings, plain-wallet
   rule incl. an EIP-7702 delegated account, median, both void paths, reentrancy, refusing receivers, preview parity),

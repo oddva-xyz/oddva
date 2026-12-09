@@ -1,10 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { CountUp } from "@/components/site/CountUp";
 import { CHAIN } from "@/config/brand";
 import { CONTRACTS, houseLive } from "@/config/contracts";
 import { hype, usdc } from "@/lib/oddva/fmt";
-import { useMarkets, usePrice } from "@/lib/oddva/hooks";
+import { latestMarkets, previewCta, stakingCount } from "@/lib/oddva/copy";
+import { useMarkets, useNow, usePrice } from "@/lib/oddva/hooks";
 
 /* Live pieces of the home page. Every number is read from Elysium through this site's API routes; nothing is invented. */
 
@@ -83,12 +85,74 @@ export function StatsStrip() {
         <span className="n" data-testid="stat-markets">
           {houseLive() ? (h ? <CountUp value={h.markets.length} /> : "…") : "Not deployed"}
         </span>
-        <span className="c">Markets on the house</span>
+        <span className="c">
+          Markets on the house
+          {houseLive() && h?.counts ? ` · ${Object.values(h.counts).reduce((a, b) => a + b, 0)} events (${h.counts.Staked ?? 0} stakes, ${h.counts.PriceRead ?? 0} readings)` : ""}
+        </span>
       </div>
       <div>
         <span className="n">5 %</span>
         <span className="c">Creator fee cap, fixed per market</span>
       </div>
+    </div>
+  );
+}
+
+/** The CTA under the worked example: "live pools" only while at least one market is taking stakes (read from /api/markets). */
+export function PreviewCtaLink() {
+  const { data: p } = usePrice();
+  const { data: h } = useMarkets();
+  const now = useNow(p);
+  const label = previewCta(stakingCount(h?.markets ?? [], now));
+  return (
+    <Link href="/preview" className="go" data-testid="preview-cta">
+      {label} <span className="arr">→</span>
+    </Link>
+  );
+}
+
+/**
+ * Latest markets on the house, from /api/markets: the newest settled one and the newest one taking stakes. With no market
+ * at all it says so in one line; until the data arrives it renders nothing.
+ */
+export function LatestMarket() {
+  const { data: p } = usePrice();
+  const { data: h } = useMarkets();
+  const now = useNow(p);
+  if (!h || !now) return null;
+  if (!h.deployed || h.markets.length === 0)
+    return (
+      <p className="body m-0" data-testid="latest-none">
+        No market has been opened yet.
+      </p>
+    );
+  const { settled, open } = latestMarkets(h.markets, now);
+  if (!settled && !open)
+    return (
+      <p className="body m-0" data-testid="latest-none">
+        No market is taking stakes right now, and none has settled yet. <Link className="link" href="/markets">See every market</Link>.
+      </p>
+    );
+  return (
+    <div className="grid gap-4 md:grid-cols-2" data-testid="latest-markets">
+      {settled ? (
+        <Link href={`/markets/${settled.id}`} className="sys">
+          <span className="idx">Settled</span>
+          <span className="h4">Market #{settled.id}</span>
+          <span className="sub">
+            HYPE ≥ {usdc(settled.strikeE6, 2)} USDC · median of 3 readings {usdc(settled.settlePriceE6, 4)} · outcome {settled.outcome === 1 ? "YES" : "NO"} · readings, transactions and payouts
+          </span>
+        </Link>
+      ) : null}
+      {open ? (
+        <Link href={`/markets/${open.id}`} className="sys">
+          <span className="idx">Taking stakes</span>
+          <span className="h4">Market #{open.id}</span>
+          <span className="sub">
+            HYPE ≥ {usdc(open.strikeE6, 2)} USDC · YES {hype(open.yesPool, 4)} / NO {hype(open.noPool, 4)} HYPE · stake dry run, no wallet
+          </span>
+        </Link>
+      ) : null}
     </div>
   );
 }
